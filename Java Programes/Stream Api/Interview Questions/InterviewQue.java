@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -17,7 +18,7 @@ public class InterviewQue {
         //System.out.println("Duplicate Integers: "+duplicaIntegers);
 
         //todo: Q3. How to find the second highest number in a list?
-        Integer secondHighest = intNumbers.stream().sorted((a,b) -> b.compareTo(a)).skip(1).findFirst().orElse(null);
+        Integer secondHighest = intNumbers.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(null);
         //System.out.println("Second Highest: "+secondHighest);
 
         Integer highest = intNumbers.stream().sorted((a,b) -> b.compareTo(a)).findFirst().orElse(null);
@@ -40,6 +41,9 @@ public class InterviewQue {
 
         //todo: Q6. Print all numbers greater than 5
         //numbers.stream().filter(x -> x > 5).peek(x -> System.out.println("Greater than 5: "+x)).toList();
+
+        long sum = numbers.stream().mapToInt(Integer::intValue).sum();
+        System.out.println("Addition of all number in list: "+sum);
         
     }
 }
