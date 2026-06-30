@@ -13,6 +13,6 @@ class StaticBlock {
 }
 
 /*
-  Usecase of Static keyword - Shared data accessible by all instances of the class, not specific to individual objects. Useful for storing constants, configuration values, or counters used throughout the program.
+  Usecase of Static keyword - Shared data accessible by all instances of the class, not specific to individual objects.
+  Useful for storing constants, configuration values, or counters used throughout the program.
  */
-
