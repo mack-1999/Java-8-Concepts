@@ -28,3 +28,8 @@ public class ComparatorExample {
     }
     
 }
+
+/*
+1. Comparator is used for external sorting of objects and defines sorting logic outside the class using compare().
+2. It allows multiple sorting strategies for the same class, unlike Comparable which defines a single natural ordering.
+*/
