@@ -9,7 +9,7 @@ public class Employee {
     // Lazy way of creating Single Object
     public static Employee getEmployee(){
         if(employee == null){
-            // Synchronized block for thread safety
+            //! 4. Synchronized block for thread safety
             synchronized(Employee.class){
                 if(employee == null){
                     employee = new Employee();

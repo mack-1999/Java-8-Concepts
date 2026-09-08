@@ -1,6 +1,6 @@
-// High-level module
+//! High-level module
 class Notification {
-    private MessageService messageService;
+    private final MessageService messageService;
 
     // Dependency is injected via constructor (Dependency Injection)
     public Notification(MessageService messageService) {
