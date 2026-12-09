@@ -10,7 +10,7 @@ public class InterviewQue {
     public static void main(String[] args) {
         
         List<Integer> numbers = Arrays.asList(1,2,3,4,5,6,7,8,9,10);
-        List<Integer> intNumbers = List.of(17,1,2,3,4,5,6,7,8,9,10,1,2,3,4);
+        List<Integer> intNumbers = List.of(17,17,1,2,3,4,5,6,7,8,9,10,1,2,3,4);
 
         //todo: Q1. How to find even numbers in a list?
         List<Integer> evenNumbers = numbers.stream().filter(num -> num % 2 == 0).toList();
@@ -26,14 +26,14 @@ public class InterviewQue {
             .map(Map.Entry::getKey)
             .toList();
 
-        System.out.println("Duplicates: "+duplicate);
+        //System.out.println("Duplicates: "+duplicate);
 
         //todo: Q3. How to find the second highest number in a list?
-        Integer secondHighest = intNumbers.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(null);
+        Integer secondHighest = intNumbers.stream().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(null);
         //System.out.println("Second Highest: "+secondHighest);
 
-        Integer highest = intNumbers.stream().sorted((a,b) -> b.compareTo(a)).findFirst().orElse(null);
-        //System.out.println("Highest Number: "+highest);
+        Integer highest = intNumbers.stream().sorted(Comparator.reverseOrder()).findFirst().orElse(null);
+        System.out.println("Highest Number: "+highest);
 
         //todo: Q4. Square of all numbers in a list?
         List<Integer> intSquare = numbers.stream().map(num -> num * num).toList();
@@ -63,17 +63,17 @@ public class InterviewQue {
             .filter(word -> new StringBuilder(word).reverse().toString().equals(word))
             .collect(Collectors.toList());
         
-        System.out.println("Palindromes: "+palindromes);
+        //System.out.println("Palindromes: "+palindromes);
 
         //todo: Convert all strings to uppercase.
         List<String> upperCaseStrings = Arrays.stream(listOfStrings).map(word -> word.toUpperCase()).toList();
-        System.out.println("Uppercase: "+upperCaseStrings);
+        //System.out.println("Uppercase: "+upperCaseStrings);
 
         //todo: Find the count of elemenet
         List<String> names = Arrays.asList("A","B","C","B","C","A","C");
 
         long count = names.stream().count();
-        System.out.println("Count of elements: "+count);
+        //System.out.println("Count of elements: "+count);
 
         //todo: Find the count of each element
         Map<String, Long> eachCount = names.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
@@ -85,6 +85,6 @@ public class InterviewQue {
         //todo: Find unique elements.
         List<Integer> duplicatelist = Arrays.asList(1,2,2,3,3,4);
         List<Integer> uniqueElements = duplicatelist.stream().distinct().toList();
-        System.out.println("Unique Elements: "+uniqueElements);
+        //System.out.println("Unique Elements: "+uniqueElements);
     }
 }
